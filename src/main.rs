@@ -9,7 +9,7 @@ use noir::{
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 
-const PROGRAM_JSON: &str = include_str!("../noir/target/noir.json");
+const PROGRAM_JSON: &str = include_str!("../target/noir.json");
 
 fn main() {
     // 1. Load bytecode from program.json
