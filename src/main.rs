@@ -17,12 +17,20 @@ fn main() {
     let bytecode = json["bytecode"].as_str().unwrap();
 
     let teststring = "teststring".to_string();
-    let hash = Sha256::digest(&teststring);
+    let blinder = [
+        108, 93, 120, 205, 15, 35, 159, 124, 243, 96, 22, 128, 16, 149, 219, 216,
+    ];
+
+    let mut preimage = Vec::with_capacity(26);
+    preimage.extend_from_slice(teststring.as_bytes());
+    preimage.extend_from_slice(&blinder);
+    let hash = Sha256::digest(&preimage);
 
     // 3. Flatten inputs: first input (array of 5 bytes), then public expected sum
     let mut inputs: Vec<String> = vec![];
     inputs.extend(teststring.bytes().map(|b| b.to_string()));
     inputs.extend(hash.iter().map(|b| b.to_string()));
+    inputs.extend(blinder.iter().map(|b| b.to_string()));
 
     println!("🔢 Inputs: {:?}", inputs);
 
