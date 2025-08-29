@@ -1,4 +1,4 @@
-// File: src/main.nr
+use dep::date::Date;
 
 fn main(
     // Public inputs
@@ -8,72 +8,39 @@ fn main(
     date_of_birth: str<10>, // "1985-03-12"
     blinder: [u8; 16], // Random 16-byte blinder
 ) {
-    println(date_of_birth);
     let dob = parse_birth_date(date_of_birth);
-    println(dob);
-    println(dob.add_years(18));
-    println(today);
+
     // Assert age >= 18
     let is_18 = dob.add_years(18).lt(today);
     assert(is_18);
 
-    // TODO check and assert hash
     // Create the concatenated input for hashing
-    let mut hash_input: [u8; 26] = [0; 26];
-
-    // Copy transcript data using conditional assignment
-    for i in 0..10 {
-        hash_input[i] = date_of_birth.as_bytes()[i];
-    }
-    for i in 0..16 {
-        hash_input[10 + i] = blinder[i];
-    }
+    let mut hash_input: [u8; 26] = make_hash_input(date_of_birth, blinder);
     println(hash_input);
-    let bar = [108, 93, 120, 205, 15, 35, 159, 124, 243, 96, 22, 128, 16, 149, 219, 216];
-    assert(blinder == bar);
-    let foo = [
-        49, 57, 56, 53, 45, 48, 51, 45, 49, 50, //
-        108, 93, 120, 205, 15, 35, 159, 124, 243, 96, 22, 128, 16, 149, 219, 216,
-    ];
-    assert(hash_input == foo);
-    // Compute the hash of (transcript_data || blinder)
-    let computed_hash = sha256::sha256_var(hash_input, 26);
-    // println(computed_hash);
 
-    // // Verify the hash matches the committed hash
+    let computed_hash = sha256::sha256_var(hash_input, 26);
+    println(computed_hash);
+
+    // Verify the hash matches the committed hash
     assert(computed_hash == committed_hash);
-    assert(true)
 }
 
-fn get_number_from_utf8_code(code: u8) -> u8 {
-    assert(code >= 48 & code <= 57);
-    code - 48
+fn make_hash_input(dob: str<10>, blinder: [u8; 16]) -> [u8; 26] {
+    let mut input: [u8; 26] = [0; 26];
+    for i in 0..10 {
+        input[i] = dob.as_bytes()[i];
+    }
+    for i in 0..16 {
+        input[10 + i] = blinder[i];
+    }
+    input
 }
 
 pub fn parse_birth_date(birth_date: str<10>) -> date::Date {
     let date: [u8; 10] = birth_date.as_bytes();
-
-    let firstYearDigit = get_number_from_utf8_code(date[0]);
-    let secondYearDigit = get_number_from_utf8_code(date[1]);
-    let thirdYearDigit = get_number_from_utf8_code(date[2]);
-    let fourthYearDigit = get_number_from_utf8_code(date[3]);
-
-    let year: u32 = firstYearDigit as u32 * 1000
-        + secondYearDigit as u32 * 100
-        + thirdYearDigit as u32 * 10
-        + fourthYearDigit as u32;
-
-    let firstMonthDigit = get_number_from_utf8_code(date[5]);
-    let secondMonthDigit = get_number_from_utf8_code(date[6]);
-
-    let month = firstMonthDigit * 10 + secondMonthDigit;
-
-    let firstDayDigit = get_number_from_utf8_code(date[8]);
-    let secondDayDigit = get_number_from_utf8_code(date[9]);
-
-    let day = firstDayDigit * 10 + secondDayDigit;
-
-    date::Date { day: day, month: month, year: year }
+    let date_str: str<8> =
+        [date[0], date[1], date[2], date[3], date[5], date[6], date[8], date[9]].as_str_unchecked();
+    Date::from_str_long_year(date_str)
 }
 
 #[test]

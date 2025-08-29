@@ -16,23 +16,29 @@ fn main() {
     let json: Value = serde_json::from_str(PROGRAM_JSON).unwrap();
     let bytecode = json["bytecode"].as_str().unwrap();
 
-    let teststring = "1985-03-12".to_string();
+    let birthday = "1985-03-12".to_string();
     let blinder = [
         108, 93, 120, 205, 15, 35, 159, 124, 243, 96, 22, 128, 16, 149, 219, 216,
     ];
 
     let mut preimage = Vec::with_capacity(26);
-    preimage.extend_from_slice(teststring.as_bytes());
+    preimage.extend_from_slice(birthday.as_bytes());
     preimage.extend_from_slice(&blinder);
     let hash = Sha256::digest(&preimage);
 
-    // 3. Flatten inputs: first input (array of 5 bytes), then public expected sum
+    let committed_hash = [
+        186, 158, 101, 39, 49, 48, 26, 83, 242, 96, 10, 221, 121, 174, 62, 50, 136, 132, 232, 58,
+        25, 32, 66, 196, 99, 85, 66, 85, 255, 1, 202, 254,
+    ];
+
+    assert_eq!(hash.as_slice(), committed_hash);
+
     let mut inputs: Vec<String> = vec![];
     inputs.push("29".to_string());
     inputs.push("8".to_string());
     inputs.push("2025".to_string());
     inputs.extend(hash.iter().map(|b| b.to_string()));
-    inputs.extend(teststring.bytes().map(|b| b.to_string()));
+    inputs.extend(birthday.bytes().map(|b| b.to_string()));
     inputs.extend(blinder.iter().map(|b| b.to_string()));
 
     println!("🔢 Inputs: {:?}", inputs);
