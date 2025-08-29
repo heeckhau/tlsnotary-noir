@@ -16,7 +16,7 @@ fn main() {
     let json: Value = serde_json::from_str(PROGRAM_JSON).unwrap();
     let bytecode = json["bytecode"].as_str().unwrap();
 
-    let teststring = "teststring".to_string();
+    let teststring = "1985-03-12".to_string();
     let blinder = [
         108, 93, 120, 205, 15, 35, 159, 124, 243, 96, 22, 128, 16, 149, 219, 216,
     ];
@@ -28,8 +28,11 @@ fn main() {
 
     // 3. Flatten inputs: first input (array of 5 bytes), then public expected sum
     let mut inputs: Vec<String> = vec![];
-    inputs.extend(teststring.bytes().map(|b| b.to_string()));
+    inputs.push("29".to_string());
+    inputs.push("8".to_string());
+    inputs.push("2025".to_string());
     inputs.extend(hash.iter().map(|b| b.to_string()));
+    inputs.extend(teststring.bytes().map(|b| b.to_string()));
     inputs.extend(blinder.iter().map(|b| b.to_string()));
 
     println!("🔢 Inputs: {:?}", inputs);
