@@ -16,9 +16,9 @@ fn main() {
     let bytecode = json["bytecode"].as_str().unwrap();
 
     // 2. Build byte input
-    // let blinder = [
-    //     108, 93, 120, 205, 15, 35, 159, 124, 243, 96, 22, 128, 16, 149, 219, 216,
-    // ];
+    let blinder = [
+        108, 93, 120, 205, 15, 35, 159, 124, 243, 96, 22, 128, 16, 149, 219, 216,
+    ];
     // let committed_hash = [
     //     186, 158, 101, 39, 49, 48, 26, 83, 242, 96, 10, 221, 121, 174, 62, 50, 136, 132, 232, 58,
     //     25, 32, 66, 196, 99, 85, 66, 85, 255, 1, 202, 254,
@@ -35,7 +35,7 @@ fn main() {
     // inputs.extend(committed_hash.iter().map(|b| b.to_string()));
     // inputs.push(date_of_birth);
     inputs.extend(date_of_birth.bytes().map(|b| b.to_string()));
-    // inputs.extend(blinder.iter().map(|b| b.to_string()));
+    inputs.extend(blinder.iter().map(|b| b.to_string()));
 
     println!("🔢 Inputs: {:?}", inputs);
 

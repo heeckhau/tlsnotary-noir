@@ -5,8 +5,8 @@ fn main(
     today: pub date::Date, // "2025-08-29"
     // committed_hash: pub [u8; 32], // Hash of (blinder || dob string)
     // Private inputs
-    date_of_birth: pub str<10>, // "1985-03-12"
-    // blinder: [u8; 16], // Random 16-byte blinder
+    date_of_birth: str<10>, // "1985-03-12"
+    blinder: [u8; 16], // Random 16-byte blinder
 ) {
     println(date_of_birth);
     let dob = parse_birth_date(date_of_birth);
@@ -82,5 +82,5 @@ fn test_max_is_over_18() {
     ];
 
     // main(today, committed_hash, date_of_birth, blinder);
-    main(today, date_of_birth);
+    main(today, date_of_birth, blinder);
 }
