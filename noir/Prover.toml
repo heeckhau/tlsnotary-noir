@@ -1,2 +1,6 @@
-input = [65, 66, 67, 68, 69]
-expected_sum = 335
+date_of_birth = "1985-03-12"
+
+[today]
+day = "29"
+month = "08"
+year = "2025"

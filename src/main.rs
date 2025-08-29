@@ -16,12 +16,26 @@ fn main() {
     let bytecode = json["bytecode"].as_str().unwrap();
 
     // 2. Build byte input
-    let input_bytes = [65, 66, 67, 68, 69];
-    let expected_sum: u32 = input_bytes.iter().map(|&b| b as u32).sum();
+    // let blinder = [
+    //     108, 93, 120, 205, 15, 35, 159, 124, 243, 96, 22, 128, 16, 149, 219, 216,
+    // ];
+    // let committed_hash = [
+    //     186, 158, 101, 39, 49, 48, 26, 83, 242, 96, 10, 221, 121, 174, 62, 50, 136, 132, 232, 58,
+    //     25, 32, 66, 196, 99, 85, 66, 85, 255, 1, 202, 254,
+    // ];
+    let date_of_birth = "1985-03-12".to_string();
+    let today = [2025, 08, 29];
 
     // 3. Flatten inputs: first input (array of 5 bytes), then public expected sum
-    let mut inputs: Vec<String> = input_bytes.iter().map(|b| b.to_string()).collect();
-    inputs.push(expected_sum.to_string());
+    let mut inputs: Vec<String> = vec![];
+    inputs.push(today[2].to_string());
+    inputs.push(today[1].to_string());
+    inputs.push(today[0].to_string());
+
+    // inputs.extend(committed_hash.iter().map(|b| b.to_string()));
+    // inputs.push(date_of_birth);
+    inputs.extend(date_of_birth.bytes().map(|b| b.to_string()));
+    // inputs.extend(blinder.iter().map(|b| b.to_string()));
 
     println!("🔢 Inputs: {:?}", inputs);
 
