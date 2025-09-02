@@ -41,7 +41,7 @@ fn main() {
     inputs.extend(birthday.bytes().map(|b| b.to_string()));
     inputs.extend(blinder.iter().map(|b| b.to_string()));
 
-    println!("🔢 Inputs: {:?}", inputs);
+    // println!("🔢 Inputs: {:?}", inputs);
 
     let input_refs: Vec<&str> = inputs.iter().map(String::as_str).collect();
     let witness = from_vec_str_to_witness_map(input_refs).unwrap();
