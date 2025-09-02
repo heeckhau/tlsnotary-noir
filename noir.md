@@ -23,3 +23,12 @@ Creates the verification key needed to verify proofs (run once per circuit).
 bb verify -k ./target/vk -p ./target/proof
 ```
 Verifies that a proof is valid using the verification key.
+
+
+## Testing
+
+```
+nargo test --show-output
+```
+
+Create tests: use `generate_test_data.rs` to create extra test data
